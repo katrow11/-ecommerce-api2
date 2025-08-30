@@ -1,0 +1,15 @@
+<h1>Productos (Home)</h1>
+
+{{#if products.length}}
+  {{#each products}}
+    <div class="card">
+      <div><strong>{{this.title}}</strong> — ${{this.price}} (id: {{this.id}})</div>
+      <div>Stock: {{this.stock}} · Cat: {{this.category}}</div>
+      <div>{{this.description}}</div>
+    </div>
+  {{/each}}
+{{else}}
+  <p><i>Sin productos…</i></p>
+{{/if}}
+
+<p>Usa los endpoints HTTP (Postman) y recarga la página para ver cambios aquí.</p>

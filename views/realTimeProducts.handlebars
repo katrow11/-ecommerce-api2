@@ -1,0 +1,45 @@
+<h1>Productos en Tiempo Real</h1>
+
+<div id="list">
+  {{#if products.length}}
+    {{#each products}}
+      <div class="card">
+        <div><strong>{{this.title}}</strong> — ${{this.price}} (id: {{this.id}})</div>
+        <div>Stock: {{this.stock}} · Cat: {{this.category}}</div>
+        <div>{{this.description}}</div>
+      </div>
+    {{/each}}
+  {{else}}
+    <p><i>Sin productos…</i></p>
+  {{/if}}
+</div>
+
+<hr />
+
+<h2>Crear producto (WebSocket)</h2>
+<form id="createForm">
+  <div class="row">
+    <input name="title" placeholder="title" required />
+    <input name="price" type="number" step="0.01" placeholder="price" required />
+  </div>
+  <div class="row">
+    <input name="code" placeholder="code" required />
+    <input name="stock" type="number" placeholder="stock" required />
+  </div>
+  <div class="row">
+    <input name="category" placeholder="category" required />
+    <input name="status" placeholder="status (true/false)" />
+  </div>
+  <textarea name="description" placeholder="description"></textarea>
+  <input name="thumbnails" placeholder="thumbnails (coma-separado)" />
+  <button type="submit">Crear</button>
+</form>
+
+<h2>Eliminar producto (WebSocket)</h2>
+<form id="deleteForm">
+  <input name="id" placeholder="id a eliminar" required />
+  <button class="danger" type="submit">Eliminar</button>
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/rtp.js"></script>

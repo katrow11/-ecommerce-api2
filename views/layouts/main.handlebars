@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    header { display:flex; gap:12px; margin-bottom:16px; }
+    header a { text-decoration:none; padding:8px 12px; border:1px solid #ddd; border-radius:8px; }
+    .card { border:1px solid #eee; padding:10px; border-radius:8px; margin:8px 0; }
+    .danger { color:#b00020; }
+    form { margin: 16px 0; display: grid; gap: 8px; max-width: 520px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, textarea { padding: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/home">Home</a>
+    <a href="/realtimeproducts">RealTime</a>
+  </header>
+  {{{body}}}
+</body>
+</html>
